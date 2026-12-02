@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>How AI Agents Work</title>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Libre+Franklin:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Libre+Franklin:wght@300;400;600;800&family=Instrument+Sans:wght@600;700&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-primary: #0d1117;
@@ -127,6 +127,29 @@
             font-family: var(--font-mono); font-size: var(--code-size); color: var(--accent-green);
         }
 
+        .mcp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--element-gap); max-width: min(94vw, 1200px); text-align: left; counter-reset: mcp; }
+        .mcp-grid .tool-card::before { counter-increment: mcp; content: counter(mcp, decimal-leading-zero) ' '; color: var(--text-muted); }
+        .mcp-grid .tool-card p { font-family: var(--font-display); font-size: var(--small-size); line-height: 1.4; margin-top: 4px; }
+        @media (max-width: 768px) { .mcp-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* Clientela brand, copied from getclientela.com */
+        .clientela { background: #1D1D1B; font-family: 'Instrument Sans', var(--font-display); }
+        .clientela .section-number { color: #BDBDBA; }
+        .clientela .wm { width: clamp(170px, 24vw, 310px); height: auto; overflow: visible; margin-bottom: var(--content-gap); }
+        .clientela .wm path { fill: #FFE14D; }
+        .clientela .wm text { fill: #1D1D1B; font: 700 25px 'Instrument Sans', system-ui, sans-serif; letter-spacing: -.02em; }
+        .clientela h2 { font-weight: 600; letter-spacing: -.03em; }
+        .clientela .hl { color: #1D1D1B; background: #FFE14D; padding: .04em .22em; border-radius: .45em .2em .5em .25em / .35em .55em .3em .5em; }
+        .clientela .serif { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: 0; color: #FFE14D; }
+        .clientela p.ask { color: #fff; font-size: var(--h3-size); line-height: 1.4; }
+        .clientela a { display: inline-block; font-family: 'Instrument Sans', var(--font-display); background: #FFE14D; color: #1D1D1B; font-weight: 600; font-size: var(--body-size); text-decoration: none; border-radius: 999px; padding: .5em 1.2em; margin-top: var(--content-gap); }
+        .clientela .cols { display: grid; grid-template-columns: auto auto; gap: clamp(1.5rem, 6vw, 6rem); align-items: center; text-align: left; margin-top: var(--content-gap); }
+        .clientela .cols h2 { margin-bottom: var(--element-gap); }
+        .clientela figure { text-align: center; }
+        .clientela figure img { display: block; width: clamp(110px, 14vw, 180px); background: #fff; padding: 6px; border-radius: 8px; margin: 0 auto 10px; }
+        .clientela figcaption { font-family: var(--font-mono); font-size: var(--small-size); color: #BDBDBA; }
+        @media (max-width: 768px) { .clientela .cols { grid-template-columns: 1fr; justify-items: center; text-align: center; } }
+
         .channel-grid { display: flex; flex-wrap: wrap; gap: 8px; }
         .channel {
             padding: 4px 14px; border-radius: 20px; font-size: var(--small-size); font-weight: 600;
@@ -197,12 +220,9 @@
     <section class="slide">
         <div class="slide-content gap-sm">
             <p class="section-number reveal">01 / Why</p>
-            <h2 class="reveal">I use OpenClaw every day.</h2>
+            <h2 class="reveal">I use Hermes/Claude every day.</h2>
             <p class="reveal">Coding. Marketing. Automating random stuff.</p>
             <p class="reveal" style="color: var(--accent-orange);">But it always felt like a <strong>magic box</strong>.</p>
-            <div class="highlight-box reveal">
-                <strong>I broke my installation 5 times.</strong><br>Had to start from scratch each time.
-            </div>
         </div>
     </section>
 
@@ -413,18 +433,36 @@ deploy/<span class="str">SKILL.md</span>
         </div>
     </section>
 
-    <section class="slide title-slide">
+    <section class="slide">
+        <div class="slide-content center gap-sm">
+            <p class="section-number reveal">Bonus / MCPs</p>
+            <h2 class="reveal">MCPs I <span class="em-green">actually</span> use.</h2>
+            <p class="reveal">A pack of tools someone already wrote. Plug it into the loop.</p>
+            <div class="mcp-grid reveal">
+                <div class="tool-card">Chrome DevTools<p>Drives your own logged-in Chrome, for flows that need an account.</p></div>
+                <div class="tool-card">Camofox<p>Anti-detection browser. Gets the agent past bot checks.</p></div>
+                <div class="tool-card">rea<p>Reverse-engineer apps for inspiration. The LLM's code gets better.</p></div>
+                <div class="tool-card">Context7<p>More context for the LLM: up-to-date library docs.</p></div>
+                <div class="tool-card">treg<p>Finds people's emails and phone numbers, so you can call them.</p></div>
+                <div class="tool-card">Palmier Pro<p>Open-source video editing, driven by the agent.</p></div>
+                <div class="tool-card">Beeper<p>WhatsApp, LinkedIn, Instagram and Messenger from one MCP.</p></div>
+                <div class="tool-card">YouTube channel → MCP<p>Enriches the LLM's answers with your own custom knowledge.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="slide title-slide clientela">
         <div class="slide-content center gap-sm">
             <h1 class="reveal">Thanks!</h1>
-            <div class="reveal" style="display: flex; gap: clamp(2rem, 5vw, 5rem); align-items: center; margin-top: var(--content-gap);">
-                <div style="text-align: center;">
-                    <img src="/assets/blog/agents/qr-linkedin.png" alt="LinkedIn QR" style="width: min(25vw, 160px); height: auto; border-radius: 8px;"/>
-                    <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: var(--small-size); margin-top: 8px;">LinkedIn</p>
+            <div class="cols reveal">
+                <div>
+                    <p class="section-number">What I'm working on</p>
+                    <svg class="wm" viewBox="0 0 124 30" role="img" aria-label="Clientela"><path d="M3 3.5C-.8 8 -.4 21 2.6 27L119 28C124 22 124.6 8.5 120.4 2.4Z"/><text x="1" y="23" textLength="120" lengthAdjust="spacingAndGlyphs">Clientela</text></svg>
+                    <h2>The <span class="hl">agentic</span> version of <span class="serif">Shopify.</span></h2>
+                    <p class="ask">Have a store? Let's run a pilot.<br>Know someone who does? Introduce me.</p>
+                    <a href="https://getclientela.com/" target="_blank">getclientela.com</a>
                 </div>
-                <div style="text-align: center;">
-                    <img src="/assets/blog/agents/qr-instagram.png" alt="Instagram QR — Hold My Club" style="width: min(25vw, 160px); height: auto; border-radius: 8px;"/>
-                    <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: var(--small-size); margin-top: 8px;">Instagram · @holdmyclub_paris</p>
-                </div>
+                <figure><img src="/assets/blog/agents/qr-linkedin.png" alt="LinkedIn QR"><figcaption>LinkedIn</figcaption></figure>
             </div>
         </div>
     </section>
