@@ -307,8 +307,8 @@ body[data-theme="dark"] .hint { color:var(--band-muted); }
 /* ===========================================
    SLIDE 6: TRACTION (her message) + SLIDE 12: APPENDIX (counters)
    =========================================== */
-.shot { width:min(100%,clamp(240px,40vw,620px)); justify-self:center; }
-.shot img { display:block; width:100%; height:auto; max-height:min(50vh,400px); object-fit:contain; }
+.shot { max-width:100%; justify-self:center; }
+.shot img { display:block; width:auto; height:auto; max-width:100%; max-height:min(66vh,640px); }
 .shot figcaption { margin-top:.8em; color:var(--mark); font-size:var(--body); }
 .counters { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.6rem,2vw,1.6rem); margin-top:clamp(1rem,5vh,3rem); }
 .counter { padding:clamp(.8rem,3vh,1.8rem) clamp(.8rem,1.6vw,1.4rem); }
@@ -543,7 +543,7 @@ body[data-theme="dark"] .hint { color:var(--band-muted); }
       <h2 class="reveal" style="--d:.1s">One pilot store. <span class="serif" style="color:var(--mark)">Her first sale.</span></h2>
       <p class="reveal" style="--d:.25s;margin-top:1.2em;max-width:20em">We run her marketing today, and the first sale just landed.</p>
     </div>
-    <figure class="shot reveal-pop" style="--d:.4s"><img class="sticker" src="assets/thanks.png" width="930" height="580" alt="Her WhatsApp messages, in Spanish"><figcaption class="serif">“You won’t believe it, I just got the first sale on my site.”</figcaption></figure>
+    <figure class="shot reveal-pop" style="--d:.4s"><img class="sticker" src="assets/thanks.png" width="1170" height="1610" alt="Her WhatsApp messages about the first sale, in Spanish, and our reply: let's go for more"><figcaption class="serif">“You won’t believe it, I just got the first sale on my site.”</figcaption></figure>
   </div>
   <aside class="notes">Happy to announce that we're running this pilot with one store for now, and she landed her first sale yesterday. [Her thank-you] We did the first sale.</aside>
 </section>
