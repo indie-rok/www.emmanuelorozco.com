@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clientela · Investor pitch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23FFE14D'/%3E%3Ctext x='16' y='24' font-size='22' font-weight='700' text-anchor='middle' font-family='sans-serif' fill='%231D1D1B'%3EC%3C/text%3E%3C/svg%3E">
+<!-- Fonts: the same pair as getclientela.com -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   THEME: the getclientela.com brand
+   Ink, white, one yellow. Change here, it changes everywhere.
+   =========================================== */
+:root {
+  --ink:#1D1D1B; --paper:#FFFFFF; --mark:#FFE14D; --muted:#5E5E5B; --line:#E2E2E0;
+  --band-muted:#BDBDBA; --pass:#1F6B47; --fail:#A63A2B;
+  --font:"Instrument Sans",system-ui,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+  --spring:cubic-bezier(0.34,1.56,0.64,1);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ===========================================
+   VIEWPORT FITTING (frontend-slides viewport-base.css, in full)
+   =========================================== */
+html, body { height:100%; overflow-x:clip; }
+html { scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+.slide { width:100vw; height:100vh; height:100dvh; overflow:hidden; scroll-snap-align:start; display:flex; flex-direction:column; position:relative; }
+.slide-content { flex:1; display:flex; flex-direction:column; justify-content:center; max-height:100%; overflow:hidden; padding:var(--slide-padding); }
+:root {
+  --title-size:clamp(1.5rem,5vw,4rem); --h2-size:clamp(1.25rem,3.5vw,2.5rem); --h3-size:clamp(1rem,2.5vw,1.75rem);
+  --body-size:clamp(0.75rem,1.5vw,1.125rem); --small-size:clamp(0.65rem,1vw,0.875rem);
+  --slide-padding:clamp(1rem,4vw,4rem); --content-gap:clamp(0.5rem,2vw,2rem); --element-gap:clamp(0.25rem,1vw,1rem);
+}
+.card, .container, .content-box { max-width:min(90vw,1000px); max-height:min(80vh,700px); }
+.feature-list, .bullet-list { gap:clamp(0.4rem,1vh,1rem); }
+.feature-list li, .bullet-list li { font-size:var(--body-size); line-height:1.4; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:clamp(0.5rem,1.5vw,1rem); }
+img, .image-container { max-width:100%; max-height:min(50vh,400px); object-fit:contain; }
+@media (max-height:700px) { :root { --slide-padding:clamp(0.75rem,3vw,2rem); --content-gap:clamp(0.4rem,1.5vw,1rem); --title-size:clamp(1.25rem,4.5vw,2.5rem); --h2-size:clamp(1rem,3vw,1.75rem); } }
+@media (max-height:600px) { :root { --slide-padding:clamp(0.5rem,2.5vw,1.5rem); --content-gap:clamp(0.3rem,1vw,0.75rem); --title-size:clamp(1.1rem,4vw,2rem); --body-size:clamp(0.7rem,1.2vw,0.95rem); } .nav-dots, .keyboard-hint, .decorative { display:none; } }
+@media (max-height:500px) { :root { --slide-padding:clamp(0.4rem,2vw,1rem); --title-size:clamp(1rem,3.5vw,1.5rem); --h2-size:clamp(0.9rem,2.5vw,1.25rem); --body-size:clamp(0.65rem,1vw,0.85rem); } }
+@media (max-width:600px) { :root { --title-size:clamp(1.25rem,7vw,2.5rem); } .grid { grid-template-columns:1fr; } }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation-duration:0.01ms !important; transition-duration:0.2s !important; } html { scroll-behavior:auto; } }
+
+/* ===========================================
+   DECK SIZING: this deck is shown on a 16:9 screen, so sizes follow the
+   viewport height (vh) with a width cap, all through clamp()
+   =========================================== */
+:root {
+  --pad-x:clamp(1.25rem,6vw,6rem); --pad-y:clamp(1rem,7vh,5rem);
+  --h1:clamp(2rem,min(9vh,6vw),6.2rem);
+  --h2:clamp(1.5rem,min(6.6vh,4.6vw),4.4rem);
+  --h3:clamp(1rem,min(3vh,2.2vw),1.8rem);
+  --big:clamp(2.5rem,min(16vh,11vw),11rem);
+  --body:clamp(0.85rem,min(2.5vh,1.7vw),1.45rem);
+  --small:clamp(0.75rem,min(1.8vh,1.2vw),1rem);
+  --gap:clamp(0.5rem,3vh,2.5rem);
+}
+
+/* ===========================================
+   BASE + BRAND ELEMENTS
+   =========================================== */
+body { font-family:var(--font); color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; }
+.slide { padding:var(--pad-y) var(--pad-x); justify-content:center; background:var(--paper); color:var(--ink); scroll-snap-stop:always; }   /* a hard swipe moves one slide, never skips one */
+/* light slides get the faint dot grid; dark and yellow are flat */
+.slide.light { background:radial-gradient(circle,#1D1D1B12 1.2px,transparent 1.4px) 0 0/28px 28px, var(--paper); }
+.slide.dark { background:var(--ink); color:var(--paper); }
+.slide.yellow { background:var(--mark); color:var(--ink); }
+h1 { font-size:var(--h1); line-height:1.02; letter-spacing:-.035em; font-weight:600; }
+h2 { font-size:var(--h2); line-height:1.04; letter-spacing:-.03em; font-weight:600; text-wrap:balance; }   /* no one-word last line */
+h3 { font-size:var(--h3); line-height:1.2; letter-spacing:-.01em; font-weight:600; }
+p { font-size:var(--body); line-height:1.45; }
+.kicker { font-size:var(--small); font-weight:600; letter-spacing:.14em; text-transform:uppercase; margin-bottom:clamp(.4rem,2vh,1.2rem); display:flex; align-items:center; gap:.6em; }
+.kicker::before { content:""; width:.7em; height:.7em; border-radius:50%; background:var(--mark); box-shadow:0 0 0 2px var(--ink); }
+.dark .kicker::before { box-shadow:none; }
+.yellow .kicker::before { background:var(--ink); box-shadow:none; }
+.muted { color:var(--muted); } .dark .muted { color:var(--band-muted); }
+.serif { font-family:var(--serif); font-style:italic; font-weight:400; letter-spacing:-.01em; }
+/* the yellow marker highlight from the site: uneven corners like a real marker */
+.hl { color:var(--ink); background:var(--mark); padding:.02em .2em; margin:0 -.04em; border-radius:.45em .2em .5em .25em / .35em .55em .3em .5em; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+.yellow .hl { background:var(--paper); }
+/* sticker: 2px ink edge + hard offset shadow, like the site's buttons on hover */
+.sticker { background:var(--paper); color:var(--ink); border:2px solid var(--ink); border-radius:clamp(10px,1.6vh,18px); box-shadow:clamp(3px,.5vh,6px) clamp(3px,.5vh,6px) 0 var(--ink); }
+.dark .sticker { box-shadow:clamp(3px,.5vh,6px) clamp(3px,.5vh,6px) 0 var(--mark); border-color:var(--paper); }
+.src { font-size:var(--small); color:var(--muted); margin-top:clamp(.4rem,1.5vh,1rem); }
+.src a { color:inherit; }
+.dark .src { color:var(--band-muted); }
+
+/* the wordmark: yellow swoosh + "Clientela" (same SVG as the site) */
+.wm { display:inline-block; }
+.wm svg { display:block; width:100%; height:auto; overflow:visible; }
+.wm .sw { fill:var(--mark); }
+.wm text { fill:var(--ink); font:700 25px var(--font); letter-spacing:-.02em; }
+.yellow .wm .sw { fill:var(--paper); }
+
+/* ===========================================
+   ENTRANCE ANIMATIONS
+   .reveal children fade up when their slide becomes .visible;
+   --d sets the stagger delay per element
+   =========================================== */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .7s var(--ease), transform .7s var(--ease); transition-delay:var(--d,0s); }
+.reveal-pop { opacity:0; transform:scale(.6) rotate(var(--r,0deg)); transition:opacity .45s var(--ease), transform .55s var(--spring); transition-delay:var(--d,0s); }
+.slide.visible .reveal { opacity:1; transform:none; }
+.slide.visible .reveal-pop { opacity:1; transform:scale(1) rotate(var(--r,0deg)); }
+
+/* ===========================================
+   STEPS: a slide with data-steps="n" reveals in n clicks.
+   The controller adds .s1 … .sn to the slide; .step-k shows from step k on.
+   =========================================== */
+[class*="step-"] { transition:opacity .6s var(--ease), transform .6s var(--ease); }
+.step-1, .step-2, .step-3, .step-4 { opacity:0; transform:translateY(16px); }
+.s1 .step-1, .s2 .step-2, .s3 .step-3, .s4 .step-4 { opacity:1; transform:none; }
+
+/* ===========================================
+   DECK CHROME: progress bar, nav dots, slide number, notes
+   =========================================== */
+.progress { position:fixed; top:0; left:0; height:4px; width:0; background:var(--mark); z-index:50; transition:width .4s var(--ease); }
+.nav-dots { position:fixed; right:clamp(.5rem,1.4vw,1.4rem); top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:.7rem; z-index:50; }
+.nav-dots button { position:relative; width:9px; height:9px; border-radius:50%; border:1.5px solid currentColor; background:transparent; color:var(--muted); cursor:pointer; padding:0; transition:transform .2s, background .2s; }
+.nav-dots button.on { background:var(--mark); border-color:var(--ink); transform:scale(1.35); }
+body[data-theme="dark"] .nav-dots button { color:#7E7E7A; }
+body[data-theme="dark"] .nav-dots button.on { border-color:var(--mark); }
+.nav-dots button::after { content:""; position:absolute; inset:-5px; }
+.nav-dots button:hover:not(.on) { background:currentColor; }
+.nav-dots button:active { transform:scale(.8); }
+.nav-dots button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
+body[data-theme="dark"] .nav-dots button:focus-visible { outline-color:var(--mark); }
+@media (pointer:coarse) { .nav-dots, .hint { display:none; } }   /* touch: swipe and tap, no keys to hint at */
+.slide-no { position:fixed; right:clamp(1rem,2.2vw,2rem); bottom:clamp(.6rem,2vh,1.4rem); font-size:var(--small); font-weight:600; color:var(--muted); z-index:50; font-variant-numeric:tabular-nums; }
+body[data-theme="dark"] .slide-no { color:var(--band-muted); }
+.notes { display:none; }
+.notes-panel { position:fixed; left:50%; bottom:clamp(.6rem,3vh,2rem); transform:translateX(-50%); width:min(900px,92vw); max-height:40vh; overflow:auto; background:var(--ink); color:var(--paper); border:2px solid var(--mark); border-radius:14px; padding:1rem 1.25rem; font-size:clamp(.85rem,1.9vh,1.1rem); line-height:1.5; z-index:60; display:none; }
+.notes-panel.on { display:block; }
+.notes-panel b { color:var(--mark); }
+.hint { position:fixed; left:50%; bottom:clamp(.6rem,2vh,1.4rem); transform:translateX(-50%); font-size:var(--small); color:var(--muted); z-index:50; transition:opacity .6s; }
+body[data-theme="dark"] .hint { color:var(--band-muted); }
+.notes-panel.on ~ .hint { opacity:0 !important; }
+.hint kbd { font:inherit; font-weight:600; border:1.5px solid currentColor; border-radius:5px; padding:0 .35em; }
+
+/* ===========================================
+   SLIDE 1: TITLE (the name and one line, nothing else)
+   =========================================== */
+.cover { align-items:center; text-align:center; }
+.cover .wm { width:clamp(220px,40vw,640px); }
+.cover h1 { margin-top:clamp(1rem,6vh,3.5rem); font-weight:500; max-width:15em; }
+.cover .hl { white-space:nowrap; }
+
+/* ===========================================
+   SLIDE 2: THE FUNNEL ZOOM (8 billion → X → Y → Z)
+   The SVG is full-bleed; JS moves a camera <g> into each circle.
+   The text states on the left cross-fade per step.
+   =========================================== */
+.funnel { padding:0; }
+.funnel svg { position:absolute; inset:0; width:100%; height:100%; }
+.funnel .ring { vector-effect:non-scaling-stroke; transition:opacity .9s var(--ease); }
+.funnel .pop { transform-box:fill-box; transform-origin:center; transform:scale(0); transition:transform .9s var(--spring); }
+.funnel .pop.in { transform:scale(1); }
+.funnel .ring.past { opacity:.28; }
+.funnel-text { position:absolute; left:var(--pad-x); top:50%; transform:translateY(-50%); width:min(44vw,640px); z-index:2; transition:color .6s; }
+.fstate { position:absolute; left:0; top:50%; width:100%; transform:translateY(-40%); opacity:0; transition:opacity .5s var(--ease), transform .7s var(--ease); pointer-events:none; }
+.fstate.on { opacity:1; transform:translateY(-50%); }
+.fstate[data-s="4"] { width:calc(100vw - 2 * var(--pad-x)); }   /* last step: the circle fills the screen, so the headline gets the full width */
+.fstate .num { font-size:clamp(2.5rem,min(14vh,9.4vw),9.5rem); font-weight:600; letter-spacing:-.045em; line-height:.92; font-variant-numeric:tabular-nums; }
+.fstate .num small { font-size:.32em; letter-spacing:-.02em; font-weight:600; }
+.fstate .line { font-size:clamp(1.1rem,min(4.2vh,3vw),2.6rem); font-weight:500; letter-spacing:-.02em; line-height:1.15; margin-top:.35em; max-width:14em; }
+.fstate .line .serif { color:var(--mark); }
+.funnel.s4 .funnel-text { color:var(--ink); }
+.funnel.s4 .fstate .line .serif { color:var(--ink); }
+.funnel.s4 .src { color:var(--ink); }
+.funnel .legend { position:absolute; left:var(--pad-x); top:var(--pad-y); z-index:2; }
+.funnel.s4 .legend { color:var(--ink); }
+.funnel.s4 .kicker::before { background:var(--ink); }
+
+/* ===========================================
+   SLIDE 3: THE TO-DO LIST (nine jobs, unchecked)
+   =========================================== */
+.todo-wrap { display:grid; grid-template-columns:1fr 1.5fr; gap:var(--gap); align-items:center; }
+.todos { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.45rem,1.8vh,1rem); }
+.todos li { list-style:none; display:flex; align-items:center; gap:.6em; font-size:clamp(.8rem,min(2.6vh,1.7vw),1.4rem); font-weight:600; padding:.75em .85em; }
+.todos li::before { content:""; flex:none; width:1.05em; height:1.05em; border:2px solid var(--ink); border-radius:.25em; background:var(--paper); }
+
+/* ===========================================
+   SLIDE 4: TEAM (two founders, one slide)
+   =========================================== */
+.team { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,5vw,5rem); margin-top:clamp(.4rem,2vh,1.4rem); }
+.face { width:clamp(90px,25vh,250px); height:auto; aspect-ratio:1; max-height:none; object-fit:cover; border-radius:50%; border:2px solid var(--ink); box-shadow:clamp(3px,.5vh,6px) clamp(3px,.5vh,6px) 0 var(--mark); margin-bottom:clamp(.6rem,2.6vh,1.6rem); display:block; }
+.mate h2 { font-size:clamp(1.2rem,min(4.6vh,3.2vw),2.8rem); letter-spacing:-.03em; line-height:1.2; }
+.mate .role { font-size:var(--small); font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin:.35em 0 .9em; }
+.mate ul { display:grid; gap:.4em; }
+.mate li { list-style:none; font-size:var(--body); line-height:1.35; max-width:24em; }
+.mate li b { font-weight:600; }
+.mate-logos { display:flex; flex-wrap:wrap; gap:clamp(.8rem,2vw,1.8rem); align-items:center; margin-top:clamp(.8rem,3.2vh,2rem); }
+.mate-logos img { height:clamp(18px,3.8vh,38px); width:auto; max-width:10em; object-fit:contain; }
+
+/* ===========================================
+   SLIDE 11: APPENDIX, BY VOICE (a phone conversation)
+   =========================================== */
+.vision { display:grid; grid-template-columns:1.1fr 1fr; gap:var(--gap); align-items:center; }
+.phone { position:relative; width:clamp(200px,min(34vh,36vw),340px); aspect-ratio:9/19; border:clamp(6px,1vh,11px) solid var(--ink); border-radius:clamp(26px,5vh,48px); background:var(--paper); overflow:hidden; box-shadow:clamp(5px,.9vh,10px) clamp(5px,.9vh,10px) 0 var(--ink); justify-self:center; }
+.phone::before { content:""; position:absolute; top:clamp(6px,1vh,10px); left:50%; transform:translateX(-50%); width:32%; height:clamp(14px,2.4vh,24px); background:var(--ink); border-radius:99px; z-index:3; }
+.chat { position:absolute; inset:0; padding:clamp(34px,6vh,58px) clamp(10px,1.6vh,16px) clamp(56px,10vh,90px); display:flex; flex-direction:column; gap:clamp(6px,1.1vh,11px); justify-content:flex-end; mask-image:linear-gradient(transparent, #000 clamp(34px,6vh,58px)); }
+.bub { max-width:86%; font-size:clamp(.75rem,min(1.75vh,1.25vw),.95rem); line-height:1.35; padding:.6em .8em; border-radius:1.1em; animation:msg .5s var(--spring) both; }
+@keyframes msg { from { opacity:0; transform:translateY(14px) scale(.94); } }
+.bub.me { align-self:flex-end; background:var(--ink); color:var(--paper); border-bottom-right-radius:.3em; }
+.bub.ai { align-self:flex-start; background:#F2F2F0; border:1.5px solid var(--line); border-bottom-left-radius:.3em; }
+.bub.t { align-self:center; padding:0; font-size:clamp(.65rem,min(1.5vh,1.1vw),.8rem); font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }   /* the agent writes first */
+.bub.ai b { white-space:nowrap; background:var(--mark); padding:0 .2em; border-radius:.2em; font-weight:600; }
+.bub .mic { display:inline-block; width:.85em; height:.85em; vertical-align:-.1em; margin-right:.35em; }
+.bub.typing i { display:inline-block; width:.45em; height:.45em; margin:0 .1em; border-radius:50%; background:var(--muted); animation:dot 1s ease-in-out infinite; animation-delay:calc(var(--i) * .15s); }
+@keyframes dot { 50% { transform:translateY(-.25em); opacity:.4; } }
+.bub.coupon { background:var(--mark); border-color:var(--ink); padding:.7em .9em; }   /* the "image" of the coupon the agent just made */
+.cp-tag { display:flex; align-items:center; gap:.3em; font-size:.78em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.cp-tag svg { width:1.2em; height:1.2em; }
+.cp-off { font-size:2em; font-weight:700; letter-spacing:-.035em; line-height:1.05; margin-top:.1em; }
+.bub:has(.reels) { width:86%; }
+.reels { display:flex; gap:.4em; margin-top:.55em; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; }   /* Reel ideas, a row you swipe */
+.reel { flex:none; width:44%; aspect-ratio:9/16; position:relative; display:flex; align-items:flex-end; padding:.5em; border-radius:.6em; overflow:hidden; scroll-snap-align:start; background:var(--ink); color:var(--paper); font-size:.8em; font-weight:700; line-height:1.15; }
+.reel img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.reel::before { content:""; position:absolute; z-index:1; left:50%; top:40%; translate:-40% -50%; border-style:solid; border-width:.8em 0 .8em 1.3em; border-color:transparent transparent transparent var(--paper); filter:drop-shadow(0 1px 3px #0008); }   /* play */
+.reel i { position:absolute; top:.5em; right:.5em; font-style:normal; font-size:.85em; background:#0009; padding:.05em .35em; border-radius:.4em; }
+.reel p { position:relative; flex:1; font-size:inherit; line-height:inherit; margin:-.5em; padding:2em .5em .5em; background:linear-gradient(transparent, #000c); }
+.cp-sub { font-size:1em; border-top:1.5px dashed var(--ink); margin-top:.45em; padding-top:.45em; }
+.bub.coupon b { background:none; padding:0; letter-spacing:.04em; }
+/* ===========================================
+   SLIDE 5: THE SOLUTION. A mock-up of the campaigns dashboard;
+   each channel's pill flips from "Setting up" to "Running" at --t.
+   =========================================== */
+.dash { position:relative; width:min(100%,clamp(300px,54vh,580px)); justify-self:center; padding-bottom:clamp(.6rem,1.6vh,1rem); font-size:clamp(.75rem,min(2vh,1.45vw),1.1rem); }
+.dash-bar { display:flex; align-items:center; gap:.4em; padding:.75em 1em; border-bottom:2px solid var(--ink); font-size:.8em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.dash-bar i { width:.75em; height:.75em; border-radius:50%; border:1.5px solid var(--ink); }
+.dash-bar i:nth-child(3) { margin-right:.6em; }
+.chans { list-style:none; display:grid; gap:clamp(.4rem,1.2vh,.8rem); padding:clamp(.6rem,1.6vh,1rem) clamp(.7rem,1.4vw,1.1rem) 0; }
+.chans li { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:.5em .8em; padding:.65em .75em; border:1.5px solid var(--line); border-radius:.8em; }
+.ch-i { display:grid; place-items:center; width:2.3em; aspect-ratio:1; border-radius:.6em; background:var(--mark); }
+.ch-i svg { width:1.2em; height:1.2em; }
+.chans p { font-size:.85em; line-height:1.3; color:var(--muted); }
+.chans b { display:block; font-size:1.18em; font-weight:600; color:var(--ink); }
+.pill { display:grid; font-size:.68em; font-weight:700; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; }
+.pill i { grid-area:1/1; font-style:normal; text-align:center; padding:.35em .75em; border-radius:99px; transition:opacity .4s var(--ease) var(--t,0s); }
+.pill i:first-child { background:var(--line); color:var(--muted); }
+.pill i:last-child { background:var(--pass); color:var(--paper); opacity:0; }
+.visible .pill i:first-child { opacity:0; }
+.visible .pill i:last-child { opacity:1; }
+.thumbs { grid-column:2 / -1; display:flex; gap:.4em; }
+.thumbs img { width:2.8em; height:auto; max-height:none; aspect-ratio:9/16; object-fit:cover; border-radius:.35em; }
+.dash-tag { position:absolute; top:-.95em; right:1.2em; padding:.25em .75em; background:var(--ink); color:var(--mark); border-radius:.4em; font-size:.75em; font-weight:700; letter-spacing:.12em; text-transform:uppercase; transform:rotate(3deg); }   /* a mock-up, not the product yet */
+
+/* ===========================================
+   SLIDE 8: WHAT THE INTERVIEWS TAUGHT US
+   =========================================== */
+.insight-q { font-size:clamp(2rem,min(9vh,6vw),6.5rem); line-height:1.02; max-width:14em; text-wrap:balance; }
+.insight-sub { color:var(--muted); margin-top:.6em; }
+
+.wave { position:absolute; left:0; right:0; bottom:clamp(14px,2.6vh,26px); display:flex; justify-content:center; align-items:center; gap:3px; height:clamp(26px,4.6vh,44px); }
+.wave i { width:clamp(3px,.45vh,5px); border-radius:9px; background:var(--ink); height:30%; animation:wave 1.1s ease-in-out infinite; animation-delay:calc(var(--i) * -.13s); }
+@keyframes wave { 0%,100% { height:18%; } 50% { height:100%; } }
+
+/* ===========================================
+   SLIDE 9: THE VISION, THE HUB (all roads lead to Clientela)
+   The box keeps one aspect ratio so the SVG roads (viewBox 240×100)
+   and the HTML nodes (placed in %) line up at any screen size.
+   Nodes come from HUB in the script; each one gets .on at its step (data-k).
+   Partners only appear on the second step, in their own colour.
+   =========================================== */
+.hs { --partner:#8EC5FF; }
+.hs-sts { display:grid; }
+.hs-st { grid-area:1/1; opacity:0; transform:translateY(14px); transition:opacity .5s var(--ease), transform .7s var(--ease); }
+.hs[data-step="0"] .h0, .hs[data-step="1"] .h1 { opacity:1; transform:none; }
+.hs-st .word { font-size:var(--h2); font-weight:600; letter-spacing:-.03em; line-height:1.05; }
+.hs-st .word .serif { color:var(--mark); }
+.hs-st .note { color:var(--band-muted); margin-top:.45em; max-width:42em; }
+.hs-st .note .serif { color:var(--partner); }
+.hub { container-type:inline-size; position:relative; width:min(100%,calc(46vh * 2.4)); aspect-ratio:2.4; margin:clamp(.6rem,3vh,2rem) auto 0; }
+.roads { position:absolute; inset:0; width:100%; height:100%; max-height:none; overflow:visible; }
+.roads path { fill:none; stroke:var(--band-muted); stroke-width:.55; stroke-linecap:round; stroke-dasharray:1; stroke-dashoffset:1; opacity:.22; transition:stroke-dashoffset 1.1s var(--ease) var(--d,0s), opacity .4s, stroke .4s; }
+.visible .roads path { stroke-dashoffset:0; }
+.roads path.on { opacity:1; stroke:var(--mark); stroke-width:.9; }
+.roads path.p { stroke:var(--partner); stroke-dasharray:1.6 1.4; stroke-dashoffset:0; opacity:0; transition:opacity .8s var(--ease) var(--d,0s); }
+.roads path.p.on { opacity:1; stroke-width:.55; }
+.node { position:absolute; left:var(--x); top:var(--y); translate:-50% -50%; z-index:2; white-space:nowrap; font-size:clamp(.75rem,min(2.6vh,1.8vw),1.4rem); font-weight:600; padding:.5em .9em; line-height:1.15; text-align:center;
+  transition:opacity .45s var(--ease) var(--d,0s), transform .55s var(--spring) var(--d,0s), background-color .5s, color .5s, border-color .5s; }
+.node small { display:block; font-size:max(.6em,.75rem); letter-spacing:.14em; text-transform:uppercase; color:inherit; }
+.node:not(.on) { background:#2A2A28; color:#9A9A96; border-color:#444442; box-shadow:none; }
+.node.on { background:var(--mark); color:var(--ink); }
+.node.partner { border-style:dashed; box-shadow:none; }
+.node.partner.on { background:var(--partner); }
+.slide .node.partner:not(.on) { opacity:0; transform:scale(.6); }
+.hub-core { position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:3; background:var(--mark); padding:.75em 1.15em .65em; display:grid; justify-items:center; gap:.4em; }
+.dark .hub-core { box-shadow:clamp(3px,.5vh,6px) clamp(3px,.5vh,6px) 0 var(--paper); }
+.hub-core .wm { width:clamp(110px,15vw,230px); }
+.hub-core .wm .sw { fill:var(--paper); }
+.voice { display:flex; align-items:center; gap:.45em; font-size:var(--small); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+.voice svg { width:1.15em; height:1.15em; }
+.voice i { width:3px; height:1em; border-radius:9px; background:var(--ink); animation:bars 1.1s ease-in-out infinite; animation-delay:calc(var(--i) * -.15s); }
+@keyframes bars { 0%,100% { transform:scaleY(.3); } 50% { transform:scaleY(1); } }
+/* a yellow dot drives down each lit road into the centre, over and over */
+.car { position:absolute; left:var(--x); top:var(--y); translate:-50% -50%; z-index:1; width:clamp(11px,2vh,20px); aspect-ratio:1; border-radius:50%; background:var(--mark); border:2px solid var(--ink); opacity:0; }
+.visible .car.on { animation:drive 2.6s cubic-bezier(.45,0,.8,1) infinite; animation-delay:var(--d); }
+@keyframes drive { 0% { transform:none; opacity:0; } 12%, 85% { opacity:1; } 100% { transform:translate(var(--dx),var(--dy)); opacity:0; } }
+@media (prefers-reduced-motion:reduce) { .car { display:none; } }
+
+/* ===========================================
+   SLIDE 6: TRACTION (her message) + SLIDE 12: APPENDIX (counters)
+   =========================================== */
+.shot { width:min(100%,clamp(240px,40vw,620px)); justify-self:center; }
+.shot img { display:block; width:100%; height:auto; max-height:min(50vh,400px); object-fit:contain; }
+.shot figcaption { margin-top:.8em; color:var(--mark); font-size:var(--body); }
+.counters { display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(.6rem,2vw,1.6rem); margin-top:clamp(1rem,5vh,3rem); }
+.counter { padding:clamp(.8rem,3vh,1.8rem) clamp(.8rem,1.6vw,1.4rem); }
+.counter .n { font-size:clamp(2rem,min(11vh,7vw),7rem); font-weight:600; letter-spacing:-.045em; line-height:.95; font-variant-numeric:tabular-nums; }
+.counter p { font-size:var(--body); line-height:1.3; margin-top:.5em; color:var(--muted); }
+.counter .n { margin-top:0; color:var(--ink); }
+
+/* ===========================================
+   LAST SLIDE: CLOSE
+   =========================================== */
+.close { text-align:center; align-items:center; }
+.close .wm { width:clamp(150px,22vw,380px); }
+.close .kicker { margin-top:clamp(1rem,5vh,3rem); }
+.close h2 { max-width:17em; }
+.close .langs { margin-top:clamp(.8rem,4vh,2.4rem); font-size:clamp(1.1rem,min(4.4vh,3vw),2.8rem); font-weight:600; letter-spacing:-.02em; }
+.close .langs span { margin:0 .4em; }
+.close .contact { margin-top:clamp(1rem,5vh,3rem); font-size:var(--body); }
+
+/* ===========================================
+   NARROW SCREENS: stack the two-column slides
+   =========================================== */
+@media (max-width:760px) and (orientation:portrait) {
+  .todo-wrap, .team, .vision { grid-template-columns:1fr; }
+  .phone { display:none; }
+  .todos { grid-template-columns:repeat(2,1fr); }
+  .counters { grid-template-columns:1fr; }
+  .funnel-text { width:84vw; }
+  /* the circle's dots run behind the text on a phone: knock them out */
+  .fstate > * { width:fit-content; background:var(--ink); box-shadow:0 0 0 .3em var(--ink); }
+  .funnel.s4 .fstate > * { background:var(--mark); box-shadow:0 0 0 .3em var(--mark); }
+  .team { gap:1.2rem; }
+  .face { width:clamp(64px,12vh,110px); margin-bottom:.5rem; }
+  .mate-logos { margin-top:.6rem; }
+  .hub { width:calc(100vw - 12px); margin-left:calc(6px - var(--pad-x)); }
+  .node { font-size:.66rem; padding:.4em .6em; }
+  .node:not(.partner) { white-space:normal; width:min-content; }   /* the edge labels wrap so they stay on screen */
+  .node small { display:none; }   /* partners keep their colour; one line each so they don't collide */
+  .hub-core { font-size:.75rem; padding:.45em .8em .4em; gap:.2em; }
+  .hub-core .wm { width:76px; }
+}
+@media (max-height:500px) {
+  :root { --pad-y:.9rem; --gap:.4rem; }
+  .hint, .phone, .dash { display:none; }
+  .vision { grid-template-columns:1fr; }
+  .kicker { margin-bottom:.3rem; }
+  .todos li { padding:.4em .6em; }
+  .counters { margin-top:.6rem; }
+  .counter { padding:.5rem .8rem; }
+  .face { width:clamp(56px,22vh,90px); margin-bottom:.4rem; }
+  .mate-logos { margin-top:.4rem; }
+}
+
+/* ===========================================
+   SLIDE 7: THE PLAN, POWERS OF TEN. The camera pulls back from the owner dot;
+   each step adds a wider ring. Camera scale --k per step, all CSS.
+   =========================================== */
+.zc { --zfs:28px; }
+.zc .zc-viz { position:absolute; right:var(--pad-x); top:50%; width:min(50vw,84vh); aspect-ratio:1; transform:translateY(-50%); z-index:1; }
+.zc svg { width:100%; height:100%; display:block; overflow:hidden; }
+.zc-cam { --k:6; transform-origin:450px 450px; transform:scale(var(--k)); transition:transform .9s var(--ease); }
+.zc.visible .zc-cam { --k:4.2; } .zc.s1 .zc-cam { --k:1.9; } .zc.s2 .zc-cam { --k:1.15; } 
+.zc-ring { opacity:0; transition:opacity .9s var(--ease); }
+.zc-ring circle { fill:none; stroke:var(--paper); stroke-width:2.5; stroke-dasharray:9 9; vector-effect:non-scaling-stroke; transform-origin:450px 450px; transform:scale(.9); transition:transform .9s var(--ease); }
+.zc-ring.r1 circle { stroke:var(--mark); stroke-dasharray:none; fill:#FFE14D14; }
+.zc.visible .r1, .zc.s1 .r2, .zc.s2 .r3 { opacity:1; }
+.zc.s1 .r1, .zc.s2 .r1, .zc.s2 .r2 { opacity:.4; }
+.zc.visible .r1 circle, .zc.s1 .r2 circle, .zc.s2 .r3 circle, .zc.s1 .r1 circle, .zc.s2 .r1 circle, .zc.s2 .r2 circle { transform:scale(1); }
+.zc-viz text { fill:var(--paper); font:600 calc(var(--zfs)/var(--k)) var(--font); text-anchor:middle; paint-order:stroke; stroke:var(--ink); stroke-width:calc(7px/var(--k)); stroke-linejoin:round; }
+.zc-viz .r1 text { fill:var(--mark); }
+.zc-dot { fill:var(--mark); }
+.zc-text { position:relative; z-index:2; width:min(44vw,640px); }
+.zc-sts { display:grid; }
+.zc-st { grid-area:1/1; opacity:0; transform:translateY(14px); transition:opacity .5s var(--ease), transform .7s var(--ease); pointer-events:none; }
+.zc[data-step="0"] .t1, .zc[data-step="1"] .t2, .zc[data-step="2"] .t3 { opacity:1; transform:none; }
+.zc-st .word { font-size:clamp(1.8rem,min(8vh,5vw),4.5rem); font-weight:600; letter-spacing:-.04em; line-height:1; }
+.zc-st .note { font-size:clamp(.85rem,min(2.6vh,1.8vw),1.3rem); font-weight:500; line-height:1.3; color:var(--band-muted); margin-top:.7em; max-width:26em; text-wrap:balance; }
+.zc-st .note .serif { color:var(--mark); }
+/* timeline under the text: done steps go solid yellow, the current one gets a yellow label */
+.zc-tl { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); margin-top:clamp(1rem,5vh,3rem); font-size:var(--small); font-weight:600; line-height:1.25; }
+.zc-tl li { position:relative; padding:.9em .6em 0 0; border-top:2px dashed var(--band-muted); color:var(--band-muted); transition:color .6s var(--ease), border-color .6s var(--ease); }
+.zc-tl li::before { content:""; position:absolute; left:0; top:calc(-1px - .35em); width:.7em; height:.7em; box-sizing:border-box; border-radius:50%; background:var(--ink); border:2px solid var(--band-muted); transition:background .6s var(--ease), border-color .6s var(--ease); }
+.zc-tl b { display:block; font-size:.85em; letter-spacing:.12em; text-transform:uppercase; }
+.zc.visible .zc-tl li:nth-child(1), .zc.s1 .zc-tl li:nth-child(2), .zc.s2 .zc-tl li:nth-child(3) { color:var(--paper); }
+.zc.s1 .zc-tl li:nth-child(1), .zc.s2 .zc-tl li:nth-child(2) { border-top-style:solid; border-top-color:var(--mark); }
+.zc-tl li:last-child { border-top-color:transparent; }   /* nothing after the last step: no line */
+.zc.visible .zc-tl li:nth-child(1)::before, .zc.s1 .zc-tl li:nth-child(2)::before, .zc.s2 .zc-tl li:nth-child(3)::before { background:var(--mark); border-color:var(--mark); }
+.zc[data-step="0"] .zc-tl li:nth-child(1) b, .zc[data-step="1"] .zc-tl li:nth-child(2) b, .zc[data-step="2"] .zc-tl li:nth-child(3) b { color:var(--mark); }
+@media (max-height:500px) { .zc { --zfs:40px; } .zc-text { width:min(46vw,640px); } .zc .zc-viz { width:min(42vw,84vh); } .zc-st .note { font-size:.75rem; } .zc-tl { margin-top:1.2rem; } }
+@media (max-width:760px) and (orientation:portrait) {
+  .zc .zc-viz { display:none; }
+  .zc-text { width:100%; }
+  .zc-st .note { font-size:.9rem; }
+  .zc-st .word { font-size:2.2rem; }
+}
+@media (prefers-reduced-motion:reduce) { .zc-cam, .zc-ring circle { transition:none; } }
+</style>
+<noscript><style>.reveal,.reveal-pop,.bub,.step-1{opacity:1!important;transform:none!important}</style></noscript>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+<nav class="nav-dots" aria-label="Slides"></nav>
+<div class="slide-no" aria-hidden="true"></div>
+<div class="notes-panel" role="note" aria-live="polite"></div>
+<p class="hint"><kbd>→</kbd> next &nbsp; <kbd>N</kbd> notes &nbsp; <kbd>F</kbd> full screen</p>
+
+<!-- ============ 1. TITLE ============ -->
+<section class="slide light cover" aria-label="Title">
+  <div class="wm reveal"><svg viewBox="0 0 124 30" role="img" aria-label="Clientela"><path class="sw" d="M3 3.5C-.8 8 -.4 21 2.6 27L119 28C124 22 124.6 8.5 120.4 2.4Z"/><text x="1" y="23" textLength="120" lengthAdjust="spacingAndGlyphs">Clientela</text></svg></div>
+  <h1 class="reveal" style="--d:.15s">Helping e-commerce stores <span class="hl">sell more.</span></h1>
+  <aside class="notes">Hi, my name is Emmanuel Orozco. I am the founder, CEO and CTO of Clientela. We help e-commerce stores sell more. Let me tell you about a big problem.</aside>
+</section>
+
+<!-- ============ 2. THE FUNNEL ZOOM ============ -->
+<!-- 4 clicks: X appears → zoom into X, Y appears → zoom into Y, Z appears → dive into Z.
+     Numbers live in FUNNEL (script) for the circles and in the .fstate blocks for the text. -->
+<section class="slide dark funnel" data-steps="4" aria-label="The problem in numbers">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs></defs><g class="cam"></g></svg>
+  <p class="kicker legend">The problem</p>
+  <div class="funnel-text">
+    <div class="fstate on" data-s="0">
+      <p class="num">8 billion</p>
+      <p class="line">people on this planet.</p>
+    </div>
+    <div class="fstate" data-s="1">
+      <p class="num">322 million</p>
+      <p class="line">registered <span class="serif">small businesses.</span></p>
+      <p class="src">World Bank / IFC: formal micro, small and medium businesses, all sectors, 2019 data</p>
+    </div>
+    <div class="fstate" data-s="2">
+      <p class="num">14 million</p>
+      <p class="line">online stores, <span class="serif">live right now.</span></p>
+      <p class="src">Store Leads: live stores on 100 platforms, 27 Nov 2026</p>
+    </div>
+    <div class="fstate" data-s="3">
+      <p class="num">~400K</p>
+      <p class="line">new online stores <span class="serif">every month.</span></p>
+      <p class="src">Store Leads: 1.18M new active stores in Q4 2025 (via Customcy)</p>
+    </div>
+    <div class="fstate" data-s="4">
+      <p class="num" style="font-size:clamp(2rem,min(11vh,10vw),7.5rem)">They have no sales,<br><span class="serif">they don't know why.</span></p>
+    </div>
+  </div>
+  <aside class="notes">Out of these 8 billion people, <b>322 million</b> run a registered small business. <b>14 million</b> online stores are live right now. And every month, <b>almost 400,000</b> new online stores open. And most of them have no sales, and they don't know why. They can't see it from the inside. I don't blame them.</aside>
+</section>
+
+<!-- ============ 3. NINE JOBS ============ -->
+<section class="slide light" aria-label="Opening a store is daunting">
+  <div class="todo-wrap">
+    <div>
+      <p class="kicker reveal">Opening an online store</p>
+      <h2 class="reveal" style="--d:.1s">One owner.<br><span class="serif">Nine jobs.</span></h2>
+      <p class="reveal muted" style="--d:.2s;margin-top:1em;max-width:20em">Each one is a skill people spend years learning.</p>
+    </div>
+    <ul class="todos" aria-label="Jobs of a new store owner">
+      <li class="sticker reveal-pop" style="--r:-1deg;--d:.25s">Website design</li>
+      <li class="sticker reveal-pop" style="--r:1deg;--d:.32s">Value proposition</li>
+      <li class="sticker reveal-pop" style="--r:-.5deg;--d:.39s">Instagram organic</li>
+      <li class="sticker reveal-pop" style="--r:.8deg;--d:.46s">Email campaigns</li>
+      <li class="sticker reveal-pop" style="--r:-1.2deg;--d:.53s">SEO</li>
+      <li class="sticker reveal-pop" style="--r:.6deg;--d:.6s">Accounting</li>
+      <li class="sticker reveal-pop" style="--r:-.6deg;--d:.67s">Stock management</li>
+      <li class="sticker reveal-pop" style="--r:1.1deg;--d:.74s">AI search optimization</li>
+      <li class="sticker reveal-pop" style="--r:-.9deg;--d:.81s">Ads</li>
+    </ul>
+  </div>
+  <aside class="notes">Opening an online store is daunting. You have to take care of the website design, a clear value proposition, organic Instagram, email campaigns, SEO, accounting, stock management, being found in AI search, and ads. So what can we do to help?</aside>
+</section>
+
+<!-- ============ 4. TEAM ============ -->
+<section class="slide light" aria-label="The team">
+  <p class="kicker reveal">The team</p>
+  <div class="team">
+    <div class="mate">
+      <img class="face reveal-pop" style="--r:-2deg;--d:.15s" src="assets/team/emmanuel.jpg" width="800" height="800" alt="">
+      <h2 class="reveal" style="--d:.25s">Emmanuel Orozco</h2>
+      <p class="role reveal" style="--d:.3s">Co-founder, CEO &amp; CTO</p>
+      <ul class="reveal" style="--d:.38s">
+        <li><b>Engineer.</b> 13 years in tech.</li>
+        <li><b>Marketer.</b> 3M+ views on content he made.</li>
+      </ul>
+      <div class="mate-logos reveal" style="--d:.46s">
+        <img src="assets/logos/trainline.svg" width="128" height="22" alt="Trainline">
+        <img src="assets/logos/leroy-merlin.svg" width="176" height="106" alt="Leroy Merlin">
+      </div>
+    </div>
+    <div class="mate">
+      <img class="face reveal-pop" style="--r:2deg;--d:.3s" src="assets/team/george.jpg" width="800" height="800" alt="">
+      <h2 class="reveal" style="--d:.4s">George Bakkar</h2>
+      <p class="role reveal" style="--d:.45s">Co-founder &amp; COO</p>
+      <ul class="reveal" style="--d:.53s">
+        <li><b>Strategy.</b> 10 years consulting, last as Senior Manager at Accenture.</li>
+        <li><b>Operations.</b> Industrial projects at Framatome and Engie.</li>
+      </ul>
+      <div class="mate-logos reveal" style="--d:.61s">
+        <img src="assets/logos/accenture.svg" width="1134" height="375" alt="Accenture">
+        <img src="assets/logos/framatome.svg" width="1024" height="160" alt="Framatome">
+      </div>
+    </div>
+  </div>
+  <aside class="notes">I'm Emmanuel. I'm a software engineer with 13 years in tech, at companies like Trainline and Leroy Merlin, and I became a marketer: content I made has been seen more than 3 million times. My co-founder and COO is George Bakkar. He spent ten years in strategy consulting, last as a Senior Manager at Accenture, after running industrial projects at Framatome and Engie. I build and sell; George makes it run.</aside>
+</section>
+
+<!-- ============ 5. THE SOLUTION (what we do today) ============ -->
+<section class="slide yellow" aria-label="The solution">
+  <div class="vision">
+    <div>
+      <p class="kicker reveal">The solution</p>
+      <h2 class="reveal" style="--d:.1s">We run their marketing. <span class="serif">Simple, not easy.</span></h2>
+      <p class="reveal" style="--d:.25s;margin-top:1.2em;max-width:20em">SEO, GEO, Instagram ads and organic. A lot of manual work for now: the plan is to automate it.</p>
+    </div>
+    <div class="dash sticker reveal" style="--d:.35s" role="group" aria-label="Mock-up of the campaigns dashboard (vision)">
+      <p class="dash-bar"><i></i><i></i><i></i>Your campaigns</p>
+      <ul class="chans">
+        <li class="reveal" style="--d:0.60s;--t:1.8s"><span class="ch-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3Zm4 5v8l6-4z"/></svg></span><p><b>Instagram organic</b>3 reel ideas this week</p><span class="pill"><i>Setting up</i><i>Running</i></span>
+          <span class="thumbs"><img src="assets/product/morazul-tt-1.webp" width="360" height="640" alt=""><img src="assets/product/morazul-tt-4.webp" width="360" height="640" alt=""><img src="assets/product/morazul-tt-2.webp" width="360" height="640" alt=""></span></li>
+        <li class="reveal" style="--d:0.75s;--t:2.5s"><span class="ch-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg></span><p><b>SEO</b>2 blog posts live, 1 being written</p><span class="pill"><i>Setting up</i><i>Running</i></span></li>
+        <li class="reveal" style="--d:0.90s;--t:3.2s"><span class="ch-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2 7.5 7.5 2.5-7.5 2.5L12 22l-2-7.5L2.5 12 10 9.5z"/></svg></span><p><b>GEO · AI search</b>Product pages rewritten for AI answers</p><span class="pill"><i>Setting up</i><i>Running</i></span></li>
+        <li class="reveal" style="--d:1.05s;--t:3.9s"><span class="ch-i"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 11v2h4v-2h-4Zm-2 6.6 3.2 2.4 1.2-1.6-3.2-2.4-1.2 1.6ZM20.4 5.6 19.2 4 16 6.4 17.2 8l3.2-2.4ZM4 9a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h1v4h2v-4h1l5 3V6L8 9H4Zm11.5 3c0-1.3-.6-2.5-1.5-3.4v6.7c.9-.8 1.5-2 1.5-3.3Z"/></svg></span><p><b>Instagram ads</b>Boosting the reels that already work</p><span class="pill"><i>Setting up</i><i>Running</i></span></li>
+      </ul>
+      <span class="dash-tag">Vision</span>
+    </div>
+  </div>
+  <aside class="notes">So the solution is simple. Not easy, but simple: we run marketing campaigns for them. SEO, GEO, Instagram ads, Instagram organic. It's a lot of manual work for now, but the plan is to automate it. (The dashboard is a mock-up: it is where the product is going.)</aside>
+</section>
+
+<!-- ============ 6. TRACTION: ONE PILOT, FIRST SALE ============ -->
+<section class="slide dark" aria-label="Traction">
+  <div class="vision">
+    <div>
+      <p class="kicker reveal">Traction</p>
+      <h2 class="reveal" style="--d:.1s">One pilot store. <span class="serif" style="color:var(--mark)">Her first sale.</span></h2>
+      <p class="reveal" style="--d:.25s;margin-top:1.2em;max-width:20em">We run her marketing today, and the first sale just landed.</p>
+    </div>
+    <figure class="shot reveal-pop" style="--d:.4s"><img class="sticker" src="assets/thanks.png" width="930" height="580" alt="Her WhatsApp messages, in Spanish"><figcaption class="serif">“You won’t believe it, I just got the first sale on my site.”</figcaption></figure>
+  </div>
+  <aside class="notes">Happy to announce that we're running this pilot with one store for now, and she landed her first sale yesterday. [Her thank-you] We did the first sale.</aside>
+</section>
+
+<!-- ============ 7. THE PLAN (where we take it from here) ============ -->
+<section class="slide dark zc" data-steps="2" aria-label="The plan">
+  <div class="zc-viz" aria-hidden="true"><svg viewBox="0 0 900 900" preserveAspectRatio="xMidYMid meet"><g class="zc-cam">
+    <g class="zc-ring r3"><circle cx="450" cy="450" r="330"/><text x="450" y="112">What converts</text></g>
+    <g class="zc-ring r2"><circle cx="450" cy="450" r="200"/><text x="450" y="242">More pilots</text></g>
+    <g class="zc-ring r1"><circle cx="450" cy="450" r="90"/><text x="450" y="368">1 pilot</text></g>
+    <circle class="zc-dot" cx="450" cy="450" r="12"/>
+  </g></svg></div>
+  <div class="zc-text">
+    <p class="kicker reveal">The plan</p>
+    <div class="zc-sts">
+    <div class="zc-st t1"><p class="word">One pilot.</p><p class="note">We run her marketing, by hand.</p></div>
+    <div class="zc-st t2"><p class="word">More pilots.</p><p class="note">We open the program to more stores.</p></div>
+    <div class="zc-st t3"><p class="word">Learn what converts.</p><p class="note">Get very good at it, <span class="serif">then automate it.</span></p></div>
+    </div>
+    <ol class="zc-tl" aria-label="Timeline">
+      <li><b>Now</b>1 pilot</li>
+      <li><b>Next</b>More pilots</li>
+      <li><b>Then</b>What converts</li>
+    </ol>
+  </div>
+  <aside class="notes">So where do we take it from here? [Click] We keep opening the program to more stores, more pilots. [Click] And we get very good at seeing what converts.</aside>
+</section>
+
+<!-- ============ 8. WHAT THE INTERVIEWS TAUGHT US (lock-in) ============ -->
+<section class="slide light" aria-label="What the interviews taught us">
+  <p class="kicker reveal">From our customer interviews</p>
+  <p class="insight-q serif reveal" style="--d:.1s">Once they choose a vendor, they can't move.</p>
+  <p class="insight-sub reveal" style="--d:.25s">They're locked in.</p>
+  <aside class="notes">Then, while doing my customer interviews, I found a big problem: once they choose a vendor, they cannot move. They're locked. (If asked: fewer than 1% of Shopify stores switch platform each quarter, Store Leads, last 90 days.)</aside>
+</section>
+
+<!-- ============ 9. THE VISION: THE HUB (builder and manager, then partners) ============ -->
+<section class="slide dark hs" data-steps="1" aria-label="The vision">
+  <p class="kicker reveal">The vision</p>
+  <div class="hs-sts reveal" style="--d:.1s">
+    <div class="hs-st h0">
+      <p class="word">An AI-native mobile e-commerce <span class="serif">builder and manager.</span></p>
+      <p class="note">We build the store, then run it: marketing, content, and everything we learn about the business.</p>
+    </div>
+    <div class="hs-st h1">
+      <p class="word">We grow with you.</p>
+      <p class="note">Accounting, tax, legal, logistics: <span class="serif">with partners.</span></p>
+    </div>
+  </div>
+  <div class="hub">
+    <div class="hub-core sticker reveal-pop" style="--d:1.1s"><span class="wm"><svg viewBox="0 0 124 30" role="img" aria-label="Clientela"><path class="sw" d="M3 3.5C-.8 8 -.4 21 2.6 27L119 28C124 22 124.6 8.5 120.4 2.4Z"/><text x="1" y="23" textLength="120" lengthAdjust="spacingAndGlyphs">Clientela</text></svg></span><span class="voice"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm6-3a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.1A8 8 0 0 0 20 12Z"/></svg>by voice<i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i></span></div>
+  </div>
+  <aside class="notes">So that's what we're planning to offer: an AI-native mobile e-commerce builder and manager. [Click] One that lets us grow with our clients: accounting, tax, legal, logistics, with partners.</aside>
+</section>
+
+<!-- ============ 10. CLOSE ============ -->
+<section class="slide yellow close" aria-label="Thank you">
+  <div class="wm reveal"><svg viewBox="0 0 124 30" role="img" aria-label="Clientela"><path class="sw" d="M3 3.5C-.8 8 -.4 21 2.6 27L119 28C124 22 124.6 8.5 120.4 2.4Z"/><text x="1" y="23" textLength="120" lengthAdjust="spacingAndGlyphs">Clientela</text></svg></div>
+  <p class="kicker reveal" style="--d:.1s">Join us</p>
+  <h2 class="reveal" style="--d:.2s">Empower e-commerce owners around the world <span class="serif">to sell more.</span></h2>
+  <p class="langs reveal" style="--d:.35s"><span>Sell more.</span><span class="serif">Vendez plus.</span><span>Vende más.</span></p>
+  <p class="contact reveal" style="--d:.5s"><b>Emmanuel Orozco</b> &amp; <b>George Bakkar</b> · getclientela.com</p>
+  <aside class="notes">So that's it. Join us in the future of empowering e-commerce owners around the world to sell more.</aside>
+</section>
+
+<!-- ============ 11. APPENDIX: THE VISION, BY VOICE (for questions) ============ -->
+<section class="slide yellow" aria-label="Appendix: by voice">
+  <div class="vision">
+    <div>
+      <p class="kicker reveal">Appendix · By voice</p>
+      <h2 class="quote reveal" style="--d:.1s">Recommendations <span class="serif">from what we know about you.</span></h2>
+      <p class="reveal" style="--d:.25s;margin-top:1.2em;max-width:20em">And everything is voice powered: run your whole store from your phone.</p>
+    </div>
+    <div class="phone" role="group" aria-label="Example conversation: running the store by voice (vision)">
+      <div class="chat">
+        <p class="bub me" hidden><svg class="mic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm6-3a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.1A8 8 0 0 0 20 12Z"/></svg>Add a Black Friday coupon: 20% off the cabin bags.</p>
+        <p class="bub ai typing" hidden aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></p>
+        <div class="bub ai coupon" hidden>
+          <p class="cp-tag"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>Coupon added</p>
+          <p class="cp-off">20% off</p>
+          <p class="cp-sub"><b>BLACKFRIDAY20</b><br>Cabin bags · until Monday</p>
+        </div>
+        <p class="bub t" hidden>Later that day</p>
+        <p class="bub ai typing" hidden aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></p>
+        <div class="bub ai" hidden>We haven't posted an Instagram video today. <b>3 ideas</b> for your bags:
+          <div class="reels">
+            <div class="reel"><img src="assets/product/morazul-tt-1.webp" width="360" height="640" alt=""><i>0:15</i><p>Packing hack</p></div>
+            <div class="reel"><img src="assets/product/morazul-tt-4.webp" width="360" height="640" alt=""><i>0:22</i><p>One bag to Milan</p></div>
+            <div class="reel"><img src="assets/product/morazul-tt-2.webp" width="360" height="640" alt=""><i>0:18</i><p>Beat the bag fee</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="wave" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i></div>
+    </div>
+  </div>
+  <aside class="notes">We give you recommendations based on what we know about you, and everything is voice powered. You say: "add a Black Friday coupon, 20% off the cabin bags", and it's live. And it doesn't wait to be asked: "we haven't posted an Instagram video today, here are three ideas for your bags," with clips that already work in their niche. (If asked: Shopify already measured part of it. New stores that use its AI assistant at onboarding are 8% more likely to reach five orders in 15 days, Shopify Q2 2026.)</aside>
+</section>
+
+<!-- ============ 12. APPENDIX: FREE STORE REPORTS (for questions) ============ -->
+<section class="slide dark" aria-label="Appendix: store reports">
+  <p class="kicker reveal">Appendix · Store reports</p>
+  <h2 class="reveal" style="--d:.1s">Live since <span class="serif" style="color:var(--mark)">1 December.</span></h2>
+  <div class="counters">
+    <div class="counter sticker reveal-pop" style="--d:.3s"><p class="n"><span class="count" data-to="23">23</span></p><p>stores analyzed</p></div>
+    <div class="counter sticker reveal-pop" style="--d:.42s"><p class="n"><span class="count" data-to="5">5</span></p><p>store owners got their report</p></div>
+    <div class="counter sticker reveal-pop" style="--d:.54s"><p class="n">~10</p><p>minutes per report, no call, no login</p></div>
+  </div>
+  <aside class="notes">So far five store owners got their full report. We've analyzed 23 stores in total, and each report takes about ten minutes, with no call and no login.</aside>
+</section>
+
+<script>
+/* ===========================================
+   FUNNEL DATA: one entry per circle, biggest first.
+   share = this circle's count / parent's count; the circle's AREA follows it
+   (radius = parent radius × √share), clamped so tiny circles stay visible.
+   =========================================== */
+const FUNNEL = [
+  { share: 1,      ang: 0,   ring: '#5E5E5B', dot: '#5E5E5B' },  // 8.2 billion people
+  { share: 0.039,  ang: 35,  ring: '#BDBDBA', dot: '#BDBDBA' },  // 322M small businesses / 8.2B
+  { share: 0.045,  ang: -40, ring: '#FFFFFF', dot: '#FFFFFF' },  // 14.4M online stores / 322M
+  { share: 0.027,  ang: 50,  ring: '#FFE14D', fill: '#FFE14D' }, // ~394k new stores a month / 14.4M live
+];
+
+/* ===========================================
+   FUNNEL ZOOM: builds the circles, then flies a camera between them.
+   The camera move zooms about the one screen point that stays fixed
+   between two views, with the scale eased in log space: a straight,
+   even-feeling dive however big the zoom.
+   =========================================== */
+class Funnel {
+  constructor(slide) {
+    this.slide = slide;
+    this.cam = slide.querySelector('.cam');
+    const defs = slide.querySelector('defs'), NS = 'http://www.w3.org/2000/svg';
+    const F = { x: 1110, y: 450 }, R0 = 360;   // where the focused circle sits, and its on-screen radius
+    this.F = F; this.R0 = R0;
+    let parent = null;
+    this.c = FUNNEL.map((d, i) => {
+      const r = parent ? parent.r * Math.min(0.62, Math.max(0.1, Math.sqrt(d.share))) : R0;
+      const a = d.ang * Math.PI / 180, k = parent ? (parent.r - r) * 0.9 : 0;
+      const cx = parent ? parent.cx + Math.cos(a) * k : F.x, cy = parent ? parent.cy + Math.sin(a) * k : F.y;
+      let fill = d.fill;
+      if (!fill) { // a dot pattern scaled to the circle: zooming in looks like zooming into a crowd
+        const p = document.createElementNS(NS, 'pattern'), s = r / 8;
+        p.setAttribute('id', 'dots' + i); p.setAttribute('patternUnits', 'userSpaceOnUse');
+        p.setAttribute('width', s); p.setAttribute('height', s); p.setAttribute('x', cx); p.setAttribute('y', cy);
+        p.innerHTML = `<circle cx="${s / 2}" cy="${s / 2}" r="${r / 70}" fill="${d.dot}"/>`;
+        defs.appendChild(p); fill = `url(#dots${i})`;
+      }
+      const el = document.createElementNS(NS, 'circle');
+      el.setAttribute('cx', cx); el.setAttribute('cy', cy); el.setAttribute('r', r);
+      el.setAttribute('fill', fill); el.setAttribute('stroke', d.ring); el.setAttribute('stroke-width', 2);
+      el.setAttribute('class', 'ring' + (i ? ' pop' : ''));
+      this.cam.appendChild(el);
+      return parent = { cx, cy, r, el };
+    });
+    this.view = this.target(0); this.apply(this.view);
+    slide.addEventListener('step', e => this.go(e.detail));
+  }
+  // camera for step k: steps 0-1 frame circle 0, step 2 frames 1, step 3 frames 2, step 4 dives into 3
+  target(k) {
+    const i = Math.max(0, k - 1), c = this.c[i];
+    if (k === 4) return { s: 1100 / c.r, cx: c.cx, cy: c.cy, fx: 800, fy: 450 };
+    return { s: this.R0 / c.r, cx: c.cx, cy: c.cy, fx: this.F.x, fy: this.F.y };
+  }
+  apply(v) { this.cam.setAttribute('transform', `translate(${v.fx} ${v.fy}) scale(${v.s}) translate(${-v.cx} ${-v.cy})`); }
+  go(k) {
+    this.c.forEach((c, i) => { if (i) c.el.classList.toggle('in', i <= Math.min(k, 3)); c.el.classList.toggle('past', i < k - 1 && k < 4 || (k === 4 && i < 3)); });
+    this.slide.querySelectorAll('.fstate').forEach(s => s.classList.toggle('on', +s.dataset.s === k));
+    const A = this.view, B = this.target(k), t0 = performance.now(), dur = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1500;
+    // the world point w that lands on the same screen point P in both views
+    let w = null, P = null;
+    if (Math.abs(A.s - B.s) > 1e-9) {
+      w = { x: (B.fx - A.fx + A.s * A.cx - B.s * B.cx) / (A.s - B.s), y: (B.fy - A.fy + A.s * A.cy - B.s * B.cy) / (A.s - B.s) };
+      P = { x: A.fx + A.s * (w.x - A.cx), y: A.fy + A.s * (w.y - A.cy) };
+    }
+    cancelAnimationFrame(this.raf);
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const tick = now => {
+      const t = Math.min(1, (now - t0) / dur), e = ease(t);
+      const v = w ? { s: Math.exp(Math.log(A.s) + (Math.log(B.s) - Math.log(A.s)) * e), cx: w.x, cy: w.y, fx: P.x, fy: P.y }
+                  : { s: A.s, cx: A.cx + (B.cx - A.cx) * e, cy: A.cy + (B.cy - A.cy) * e, fx: A.fx + (B.fx - A.fx) * e, fy: A.fy + (B.fy - A.fy) * e };
+      this.apply(v); this.view = t < 1 ? v : B;
+      if (t < 1) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+}
+
+/* ===========================================
+   SLIDE PRESENTATION CONTROLLER
+   Keys: → ↓ Space PageDown = next step or slide; ← ↑ PageUp = back;
+   Home/End; N = speaker notes; F = full screen. Wheel and swipe scroll
+   slide by slide (scroll-snap). A slide with data-steps reveals in clicks.
+   =========================================== */
+// Slide 8: the phone chat plays like a real one. Each new message pushes the others up;
+// a .typing bubble shows the agent writing, then the next message takes its place.
+function playChat(c, on) {
+  const items = [...c.children], run = c.run = (c.run || 0) + 1, wait = ms => new Promise(r => setTimeout(r, ms));
+  items.forEach(el => el.hidden = true);
+  if (!on) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return items.forEach(el => el.hidden = el.matches('.typing'));
+  (async () => {
+    let typing = null;
+    for (const el of items) {
+      await wait(typing ? 1300 : el.matches('.t') ? 1500 : 700);
+      if (c.run !== run) return;   // replayed or reset meanwhile
+      const ref = items.find(x => !x.hidden && x !== typing), y = ref?.getBoundingClientRect().top;
+      if (typing) typing.hidden = true;
+      el.hidden = false;
+      if (ref) c.animate([{ transform: `translateY(${y - ref.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      typing = el.matches('.typing') ? el : null;
+      const rl = el.querySelector('.reels');
+      if (rl) { await wait(1600); rl.scrollTo({ left: rl.scrollWidth, behavior: 'smooth' }); await wait(2200); rl.scrollTo({ left: 0, behavior: 'smooth' }); }
+    }
+  })();
+}
+class SlidePresentation {
+  constructor() {
+    this.slides = [...document.querySelectorAll('.slide')];
+    this.i = 0;
+    this.dots = document.querySelector('.nav-dots');
+    this.no = document.querySelector('.slide-no');
+    this.bar = document.querySelector('.progress');
+    this.notes = document.querySelector('.notes-panel');
+    this.slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.setAttribute('aria-label', `Slide ${i + 1}: ${s.getAttribute('aria-label') || ''}`);
+      b.onclick = () => this.go(i);
+      this.dots.appendChild(b);
+      s.dataset.step = 0;
+    });
+    document.querySelectorAll('.funnel').forEach(s => new Funnel(s));
+    // a slide counts as current when most of it is on screen
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = this.slides.indexOf(e.target);
+      if (i !== this.i || !e.target.classList.contains('visible')) e.target.querySelectorAll('.chat').forEach(c => playChat(c, true));
+      if (i !== this.i || this.pendingStep != null) this.setStep(e.target, this.pendingStep ?? (this.cameBack ? +(e.target.dataset.steps || 0) : 0));
+      this.cameBack = false; this.pendingStep = null;
+      e.target.classList.add('visible'); this.count(e.target);
+      this.i = i; this.update();
+    }), { threshold: 0.6 });
+    this.slides.forEach(s => io.observe(s));
+    // a chat fully off screen is reset, so coming back plays it again from empty
+    const off = new IntersectionObserver(es => es.forEach(e => e.isIntersecting || playChat(e.target, false)));
+    document.querySelectorAll('.chat').forEach(c => off.observe(c));
+    document.addEventListener('keydown', e => this.key(e));
+    // touch screens: a tap is a click (→), so slide steps work without a keyboard
+    document.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !e.target.closest('button, a, .notes-panel')) this.next(); });
+    // a click or tap outside the notes closes them
+    document.addEventListener('pointerdown', e => { if (!e.target.closest('.notes-panel')) this.notes.classList.remove('on'); });
+    // #4 opens slide 4; #2.3 opens slide 2 at step 3
+    const [h, st] = location.hash.slice(1).split('.').map(Number);
+    const steps = n => Math.min(st || 0, +(this.slides[n].dataset.steps || 0));   // #2.9 → slide 2's last step
+    if (h > 1 && h <= this.slides.length) { this.pendingStep = steps(h - 1); this.slides[h - 1].scrollIntoView({ behavior: 'instant' }); }
+    else if (st) this.pendingStep = steps(0);
+    this.update();
+    setTimeout(() => document.querySelector('.hint').style.opacity = 0, 4000);
+  }
+  key(e) {
+    if (e.target.isContentEditable || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (e.target.closest('button') && (k === ' ' || k === 'Enter')) return;   // let a focused nav dot do its own click
+    if (k === 'Escape') { this.notes.classList.remove('on'); return; }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); this.next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); this.prev(); }
+    else if (k === 'Home') { e.preventDefault(); this.go(0); }
+    else if (k === 'End') { e.preventDefault(); this.go(this.slides.length - 1); }
+    else if (k === 'n' || k === 'N') { this.notes.classList.toggle('on'); this.update(); }
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  }
+  next() {
+    const s = this.slides[this.i], k = +s.dataset.step, n = +(s.dataset.steps || 0);
+    if (k < n) this.setStep(s, k + 1); else this.go(this.i + 1);
+  }
+  prev() {
+    const s = this.slides[this.i], k = +s.dataset.step;
+    if (k > 0) this.setStep(s, k - 1); else if (this.i > 0) { this.cameBack = true; this.go(this.i - 1); }
+  }
+  go(i) {
+    if (i < 0 || i >= this.slides.length) return;
+    this.slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+  setStep(s, k) {
+    s.dataset.step = k;
+    for (let j = 1; j <= 6; j++) s.classList.toggle('s' + j, k >= j);
+    s.dispatchEvent(new CustomEvent('step', { detail: k }));
+    if (s === this.slides[this.i]) this.update();
+  }
+  // count-up numbers: <span class="count" data-to="15" data-suffix="M">
+  count(s) {
+    s.querySelectorAll('.count:not(.done)').forEach(el => {
+      el.classList.add('done');
+      const to = +el.dataset.to, dec = +(el.dataset.dec || 0), suf = el.dataset.suffix || '', t0 = performance.now(), dur = 1400;
+      const tick = now => { const t = Math.min(1, (now - t0) / dur), v = to * (1 - Math.pow(1 - t, 3));
+        el.textContent = v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }) + suf;
+        if (t < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    });
+  }
+  update() {
+    const s = this.slides[this.i];
+    [...this.dots.children].forEach((b, j) => { b.classList.toggle('on', j === this.i); b.toggleAttribute('aria-current', j === this.i); });
+    this.no.textContent = `${this.i + 1} / ${this.slides.length}`;
+    this.bar.style.width = `${(this.i + 1) / this.slides.length * 100}%`;
+    document.body.dataset.theme = s.matches('.yellow, .funnel.s4') ? 'yellow' : s.classList.contains('dark') ? 'dark' : 'light';
+    history.replaceState(null, '', `#${this.i + 1}`);
+    const n = s.querySelector('.notes');
+    this.notes.innerHTML = n ? `<b>${this.i + 1}.</b> ${n.innerHTML}` : '';
+  }
+}
+// Slide 7: roads from every job into Clientela, lit step by step. [label, angle, step it lights at, partner]
+const HUB = [
+  ['Marketing', 290, 0], ['Content production', 330, 0], ['Website design', 250, 0], ['Knowledge base', 210, 0],
+  ['Accounting', 20, 1, 1], ['Tax', 60, 1, 1], ['Legal', 90, 1, 1], ['Logistics', 120, 1, 1], ['Company creation', 160, 1, 1],
+];
+document.querySelectorAll('.hub').forEach(h => {
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 240 100'); svg.setAttribute('aria-hidden', 'true'); svg.classList.add('roads'); h.prepend(svg);
+  let n = 0;
+  HUB.forEach(([t, a, k, partner], i) => {
+    const x = 50 + 38 * Math.cos(a * Math.PI / 180), y = 50 + 42 * Math.sin(a * Math.PI / 180), d = partner ? n++ * .12 : .2 + i * .1;
+    svg.insertAdjacentHTML('beforeend', `<path d="M${x * 2.4} ${y} L120 50" ${partner ? 'class="p"' : 'pathLength="1"'} data-k="${k}" style="--d:${d}s"/>`);
+    h.insertAdjacentHTML('beforeend', `<span class="node sticker reveal-pop ${partner ? 'partner' : ''}" data-k="${k}" style="--x:${x}%;--y:${y}%;--d:${d}s">${partner ? '<small>Partner</small>' : ''}${t}</span>`);
+    if (!partner) h.insertAdjacentHTML('beforeend', `<i class="car" data-k="${k}" style="--x:${x}%;--y:${y}%;--dx:${50 - x}cqw;--dy:${(50 - y) / 2.4}cqw;--d:${1.4 + i % 2 * .5}s"></i>`);
+  });
+  h.closest('.slide').addEventListener('step', e => h.querySelectorAll('[data-k]').forEach(el => el.classList.toggle('on', +el.dataset.k <= e.detail)));
+});
+
+new SlidePresentation();
+</script>
+</body>
+</html>
